@@ -1,6 +1,6 @@
 ---
 name: windblown-letter-lines
-description: 将用户上传的 1 张照片（风景、街拍、人像、旅拍或静物）离线渲染为 3:4 竖版「随风散开的字」动态短视频（720×960、30fps、4.80 秒 H.264 MP4）。底图叠加左下至右上的柔暗斜向氛围压暗，左下角排布贴合画面内容的两行暖橘色粗体短句，分别自 1.22 秒与 1.38 秒起逐字错峰起飞，沿右上微风曲线轻盈摆动、轻微透视翻转并柔缓淡出清场。适用于单图氛围感吹散文字短视频，不用于静态图文海报或多镜头混剪。
+description: 将用户上传的 1 张照片（风景、街拍、人像、旅拍或静物）离线渲染为 3:4 竖版「随风散开的字」动态短视频（720×960、30fps、4.80 秒 H.264 MP4）。底图叠加左下至右上的柔暗斜向氛围压暗，左下角排布贴合画面内容的两行暖橘色粗体默认纯英文短句，分别自 1.22 秒与 1.38 秒起逐字错峰起飞，沿右上微风曲线轻盈摆动、轻微透视翻转并柔缓淡出清场。适用于单图氛围感吹散文字短视频，不用于静态图文海报或多镜头混剪。
 license: "MIT"
 ---
 
@@ -17,7 +17,8 @@ license: "MIT"
 1. **确认素材与两行短句**：
    - 需要用户提供 1 张照片（JPG/PNG/WebP）；任意纵横比与构图均自动适配 3:4 满幅裁切，不要要求用户换图。仅安装 Skill 或缺少素材时不执行渲染。
    - 观察画面左下角与主体分布：默认起点 `text_origin: [0.08, 0.705]` 位于画面左下舒适读字区；若左下角恰好是重要人脸，可适度微调 `focus` 或将 `text_origin` 移至低干扰区域（如 `[0.08, 0.78]`）。
-   - **看图定制两行氛围短句（必做，情绪意象优先，严禁照搬示例句或直白贴标签）**：若用户指定了文字，原样填入 `text: [行1, 行2]`；若用户只传照片未指定文案，**必须围绕照片的光影、风感、季节与留白心境现场拟定 2 行杂志/电影感英文或中文短句**（每行约 8～16 字符或 4～8 汉字，如城市窗景 `["AFTER THE RAIN", "STILL IN LIGHT."]`、海边日落 `["LET THE WIND", "CARRY IT AWAY."]`、暮色人像 `["QUIET HOURS", "FADING SOFTLY."]`、秋日散步 `["LATE AUTUMN", "WARM DRIFT."]`），**严禁套用 `HAPPINESS IS SO SIMPLE.` 或直白物体标签**。完整参数见[参数与字段说明](references/params.md)。
+   - **画面文字语言铁律**：画面内文字严格默认保持纯英文（与原片英文排版美学一致）：哪怕用户用中文发指令，画面里生成的全部文案也必须写自然、克制、贴合画面的英文，切勿自行写成中文以免违和；仅当用户明确要求「文字改成中文」或亲自给出指定中文词句时，才可使用中文。
+   - **看图定制两行氛围短句（必做，情绪意象优先，严禁照搬示例句或直白贴标签）**：若用户指定了文字，原样填入 `text: [行1, 行2]`；若用户只传照片未指定文案，**必须围绕照片的光影、风感、季节与留白心境现场拟定 2 行杂志/电影感纯英文短句**（每行约 8～16 个英文字符，如城市窗景 `["AFTER THE RAIN", "STILL IN LIGHT."]`、海边日落 `["LET THE WIND", "CARRY IT AWAY."]`、暮色人像 `["QUIET HOURS", "FADING SOFTLY."]`、秋日散步 `["LATE AUTUMN", "WARM DRIFT."]`），**严禁套用 `HAPPINESS IS SO SIMPLE.` 或直白物体标签**。完整参数见[参数与字段说明](references/params.md)。
 
 2. **投放素材与完整 Skill 包**：
    - 通过宿主文件投放能力，将用户照片与本 Skill 完整目录（含 `scripts/render.py` 与 `assets/fonts/`）投放到沙箱工作区，取得真实相对路径。
@@ -57,8 +58,8 @@ python3 '<包相对路径>/scripts/render.py' --out '<工作区内本次输出�
 # 1. 街景照片：按画面内容定制两行英文短句（无声）
 python3 '<包相对路径>/scripts/render.py' --out 'outputs/windblown' --config-json '{"source": "inputs/city.jpg", "text": ["CITY LIGHTS", "NEVER SLEEP."]}'
 
-# 2. 自定义含撇号英文/中文双行
-python3 '<包相对路径>/scripts/render.py' --out 'outputs/windblown' --config-json '{"source": "inputs/photo.jpg", "text": ["DON'\''T LOOK BACK", "微风正好。"]}'
+# 2. 自定义含撇号的两行纯英文短句
+python3 '<包相对路径>/scripts/render.py' --out 'outputs/windblown' --config-json '{"source": "inputs/photo.jpg", "text": ["DON'\''T LOOK BACK", "FOLLOW THE WIND."]}'
 ```
 
 ---
@@ -68,7 +69,7 @@ python3 '<包相对路径>/scripts/render.py' --out 'outputs/windblown' --config
 - `scripts/render.py`：离线斜向氛围压暗、逐字微风曲线翻转物理动画与 `ffmpeg` 编码脚本。
 - `references/params.md`：完整 JSON 字段定义、起飞时序参数与错误码指南。
 - `assets/fonts/Oswald-Bold.ttf`：窄高粗体拉丁大写主字体（还原参考原片修长粗体字形）。
-- `assets/fonts/NotoSansSC-Bold.ttf`：简体中文离线兜底字体。
+- `assets/fonts/NotoSansSC-Bold.ttf`：仅在用户明确指定中文文案时的字形兜底字体。
 - `assets/fonts/OFL.txt`：随包字体 SIL Open Font License 授权文本。
 
 ---
@@ -76,7 +77,7 @@ python3 '<包相对路径>/scripts/render.py' --out 'outputs/windblown' --config
 ## 常见场景调优
 
 - **左下角存在重要人脸或核心物体**：优先微调 `focus` 或将 `text_origin` 下移/微调至低干扰留白区，避免静止阶段文字遮挡五官。
-- **中英混排或长短句**：脚本按完整字符前缀精确排版，超宽自动等比缩字不溢出右边距；包含空格时仍保持原版逐字错峰起飞节奏。
+- **长短句排版**：脚本按完整字符前缀精确排版，超宽自动等比缩字不溢出右边距；包含空格时仍保持原版逐字错峰起飞节奏（默认纯英文，仅用户明确指定中文时启用兜底字体）。
 - **高对比自动字色**：`text_color` 默认 `"auto"`，会依据左下区域局部底色自动挑选高对比撞色（暗/冷底优先暖橘或冰青，亮底自动切深墨色），也支持传入指定 HEX。
 
 ---

@@ -18,7 +18,7 @@
 | 字段 | 类型 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
 | `source` | `string` | 必填 | 用户照片沙箱相对路径（兼容别名 `photo` / `image` / `photos[0]`） |
-| `text` | `string[2]` | `["HAPPINESS IS", "SO SIMPLE."]` | 左下角两行短句（兼容别名 `lines`） |
+| `text` | `string[2]` | `["HAPPINESS IS", "SO SIMPLE."]` | 左下角两行短句（兼容别名 `lines`）；默认纯英文（仅用户明确要求时支持中文兜底） |
 | `uppercase` | `boolean` | `true` | 拉丁字母是否自动转为大写 |
 | `focus` | `[number, number]` | `[0.5, 0.5]` | 满幅 3:4 裁切焦点归一化坐标 `[fx, fy]` |
 | `text_origin` | `[number, number]` | `[0.08, 0.705]` | 第一行文字左基线归一化起点 `[x, y]` |
